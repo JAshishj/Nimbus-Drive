@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import verifyJWT from "./middleware/verifyJWT.js";
+import healthRoute from "./routes/health.js";
 import meRoute from "./routes/me.js";
 import registerRoute from "./routes/register.js";
 import loginRoute from "./routes/login.js";
@@ -38,6 +39,8 @@ app.use(
 app.use(helmet());
 app.use(cookieParser());
 app.use(express.json());
+
+app.use("/",healthRoute);
 
 // Rate-limit only the sensitive auth endpoints. Read endpoints (/me, /files,
 // /folders) are JWT-protected and shouldn't consume a shared browse quota.
